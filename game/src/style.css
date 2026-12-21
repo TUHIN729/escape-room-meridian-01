@@ -1,0 +1,136 @@
+/* style.css — uneasy teal-and-brass look for The Salt Meridian. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: radial-gradient(1200px 700px at 50% -10%, #1d4a4c 0%, #0a1e20 55%, #050f10 100%);
+  color: #e8dcc0;
+  font-family: Georgia, "Times New Roman", serif;
+  min-height: 100vh;
+}
+#app { max-width: 1280px; margin: 0 auto; padding: 10px 14px 14px; }
+
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: 12px; flex-wrap: wrap; padding: 4px 2px 10px;
+}
+.brand { font-size: 21px; font-weight: bold; letter-spacing: 1.5px; color: #f2d492; }
+.brand span { font-size: 14px; font-weight: normal; letter-spacing: 0; color: #9fc6c2; font-style: italic; }
+.meters { display: flex; gap: 14px; align-items: center; font-size: 16px; font-family: monospace; }
+#hintBtn {
+  font-family: Georgia, serif; font-size: 14px; padding: 6px 14px; border-radius: 20px;
+  border: 2px solid #c9973f; background: #173f42; color: #e8dcc0; cursor: pointer;
+}
+#hintBtn:disabled { opacity: 0.45; cursor: not-allowed; border-color: #4d6a6e; }
+#hintBtn:not(:disabled) { background: #6e4f16; animation: hintPulse 1.6s ease-in-out infinite; }
+@keyframes hintPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(242,212,146,0.0); } 50% { box-shadow: 0 0 14px 2px rgba(242,212,146,0.55); } }
+
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 272px; gap: 14px; align-items: start; }
+.stage-wrap { min-width: 0; }
+.stage {
+  position: relative; border: 3px solid #c9973f; border-radius: 10px; overflow: hidden;
+  width: min(100%, calc((100vh - 272px) * 1.7778)); margin: 0 auto;
+  box-shadow: 0 18px 50px rgba(0,0,0,0.65), inset 0 0 90px rgba(0,0,0,0.45);
+  background: #0d272a;
+}
+.scene { display: block; width: 100%; height: auto; }
+.wheel-ready { filter: drop-shadow(0 0 10px rgba(242,212,146,0.7)); }
+
+.hotspot {
+  position: absolute; background: transparent; border: 2px solid transparent;
+  border-radius: 8px; cursor: pointer; padding: 0;
+}
+.hotspot span {
+  position: absolute; left: 50%; bottom: 4px; transform: translateX(-50%);
+  background: rgba(5,15,16,0.82); color: #f2d492; border: 1px solid #c9973f;
+  font-family: Georgia, serif; font-size: 12.5px; font-weight: bold;
+  padding: 2px 9px; border-radius: 12px; white-space: nowrap;
+  opacity: 0; transition: opacity 0.15s ease; pointer-events: none;
+}
+.hotspot::after {
+  content: ""; position: absolute; right: 6px; top: 6px; width: 9px; height: 9px;
+  border-radius: 50%; background: #f2d492; box-shadow: 0 0 8px 2px rgba(242,212,146,0.8);
+  animation: dotPulse 2.2s ease-in-out infinite;
+}
+@keyframes dotPulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+.hotspot:hover, .hotspot:focus-visible { border-color: rgba(242,212,146,0.85); background: rgba(242,212,146,0.07); outline: none; }
+.hotspot:hover span, .hotspot:focus-visible span { opacity: 1; }
+
+.controls { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+.ctl {
+  font-family: Georgia, serif; font-size: 14.5px; padding: 7px 14px; border-radius: 8px;
+  border: 2px solid #3d6a6e; background: linear-gradient(#1d4a4c, #123234); color: #e8dcc0;
+  cursor: pointer; transition: transform 0.06s ease, border-color 0.15s ease;
+}
+.ctl:hover { border-color: #c9973f; }
+.ctl:active { transform: translateY(2px) scale(0.98); }
+.ctl.key { font-family: monospace; font-size: 16px; min-width: 42px; padding: 7px 0; text-align: center; }
+.ctl.escape-btn { background: linear-gradient(#7a3b22, #572a16); border-color: #f2b879; font-weight: bold; letter-spacing: 1px; }
+
+.inventory-bar {
+  display: flex; align-items: center; gap: 10px; margin-top: 10px;
+  background: rgba(10,30,32,0.85); border: 2px solid #3d6a6e; border-radius: 10px; padding: 8px 12px;
+  min-height: 58px;
+}
+.inv-label { font-size: 12px; letter-spacing: 2px; color: #9fc6c2; font-weight: bold; }
+.inventory { display: flex; flex-wrap: wrap; gap: 8px; }
+.inv-empty { color: #7fa3a0; font-style: italic; font-size: 14.5px; }
+.item {
+  display: flex; align-items: center; gap: 7px; font-family: Georgia, serif; font-size: 14px;
+  padding: 6px 12px 6px 8px; border-radius: 20px; cursor: pointer;
+  border: 2px solid #c9973f; background: linear-gradient(#2c4f4c, #173638); color: #f4ead2;
+}
+.item .glyph { font-size: 19px; line-height: 1; }
+.item:hover { border-color: #f2d492; }
+.item.selected { background: linear-gradient(#6e4f16, #4c370d); border-color: #ffe3a3; }
+.item.flash { animation: itemFlash 0.9s ease; }
+@keyframes itemFlash {
+  0% { transform: scale(1.22); box-shadow: 0 0 18px 4px rgba(242,212,146,0.9); }
+  100% { transform: scale(1); box-shadow: none; }
+}
+
+.message {
+  margin: 10px 2px 0; font-size: 16.5px; line-height: 1.45; color: #f4ead2;
+  background: rgba(5,15,16,0.55); border-left: 4px solid #c9973f; padding: 9px 14px; border-radius: 0 8px 8px 0;
+  min-height: 46px;
+}
+
+.side {
+  background: rgba(10,30,32,0.85); border: 2px solid #3d6a6e; border-radius: 10px; padding: 12px 16px;
+}
+.side h2 { font-size: 16px; margin: 6px 0 8px; color: #f2d492; letter-spacing: 0.5px; }
+.journal { margin: 0 0 10px; padding-left: 18px; font-size: 13px; line-height: 1.42; max-height: 296px; overflow-y: auto; }
+.journal li { margin-bottom: 6px; }
+.rules { font-size: 14px; line-height: 1.55; margin: 0 0 10px; color: #d8e6e0; }
+.rules.keys { font-size: 13px; color: #9fc6c2; }
+.dim { color: #7fa3a0; font-style: italic; }
+
+.overlay { display: none; }
+.overlay.show {
+  display: flex; position: fixed; inset: 0; z-index: 20;
+  align-items: center; justify-content: center;
+  background: rgba(4,12,13,0.72); backdrop-filter: blur(2px);
+}
+.card {
+  max-width: 560px; margin: 20px; text-align: center; padding: 34px 42px;
+  background: linear-gradient(#173f42, #0d272a); border: 3px solid #c9973f; border-radius: 16px;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.8);
+}
+.card.dawn { background: linear-gradient(#7a4a2e, #2c3a3a); }
+.card-anchor { font-size: 44px; }
+.card h1 { margin: 8px 0 6px; font-size: 36px; letter-spacing: 3px; color: #f2d492; }
+.card .tag { font-style: italic; color: #bfe3e0; font-size: 17px; margin: 0 0 14px; }
+.card p { font-size: 16px; line-height: 1.55; }
+.final-stats { font-family: monospace; font-size: 17px; }
+.big {
+  font-family: Georgia, serif; font-size: 19px; font-weight: bold; margin-top: 14px;
+  padding: 12px 30px; border-radius: 30px; border: 2px solid #ffe3a3; cursor: pointer;
+  background: linear-gradient(#c9973f, #8a6420); color: #1d1405;
+  transition: transform 0.08s ease;
+}
+.big:hover { transform: scale(1.04); }
+.big:active { transform: scale(0.98); }
+
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 1fr; }
+  .brand { font-size: 17px; }
+}
